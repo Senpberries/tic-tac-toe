@@ -23,10 +23,18 @@ def show_board(board):
         if row_num < 2: 
             print("-----")
 
+def update_board(symbol):
+    row_num = input("Enter row number (1-3): ")
+    col_num = input("Enter column number (1-3): ")
+    board[int(row_num) - 1][int(col_num) - 1] = symbol
+    show_board(board)
+
+
 show_board(board)
-row_num = input("Enter row number (1-3): ")
-col_num = input("Enter column number (1-3): ")
+
 #square = board[int(row_num) - 1][int(col_num) - 1]
-board[int(row_num) - 1][int(col_num) - 1] = "X"
-show_board(board)
+update_board("X")
+update_board("O")
+update_board("X")
+update_board("O")
 
