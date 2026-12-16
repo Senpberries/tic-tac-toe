@@ -7,19 +7,26 @@
 6. something running in background needs to tell if theres
 a win loss or draw they need to display message and end game
 
-'''
+'''    
+board = [[" "," "," "],[" "," "," "],[" "," "," "]]
 
-board = [["X","O","O"],["O","O","X"],["X"," ","X"]]
-for row_num in range(3):
-    row = board[row_num]
-    row_text = ""
-    for index in range(3):
-        if index < 2:
-            row_text = row_text + row[index] + "|"
-        else:
-            row_text = row_text + row[index]
-    print(row_text)
-    if row_num < 2: 
-        print("-----")
+def show_board(board):
+    for row_num in range(3):
+        row = board[row_num]
+        row_text = ""
+        for index in range(3):
+            if index < 2:
+                row_text = row_text + row[index] + "|"
+            else:
+                row_text = row_text + row[index]
+        print(row_text)
+        if row_num < 2: 
+            print("-----")
 
+show_board(board)
+row_num = input("Enter row number (1-3): ")
+col_num = input("Enter column number (1-3): ")
+#square = board[int(row_num) - 1][int(col_num) - 1]
+board[int(row_num) - 1][int(col_num) - 1] = "X"
+show_board(board)
 
