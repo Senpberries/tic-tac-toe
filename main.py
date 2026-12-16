@@ -10,7 +10,8 @@ a win loss or draw they need to display message and end game
 '''
 
 board = [["X","O","O"],["O","O","X"],["X"," ","X"]]
-for row in board:
+for row_num in range(3):
+    row = board[row_num]
     row_text = ""
     for index in range(3):
         if index < 2:
@@ -18,5 +19,7 @@ for row in board:
         else:
             row_text = row_text + row[index]
     print(row_text)
+    if row_num < 2: 
+        print("-----")
 
 
