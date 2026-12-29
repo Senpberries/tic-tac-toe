@@ -9,7 +9,9 @@ a win loss or draw they need to display message and end game
 
 '''    
 board = [[" "," "," "],[" "," "," "],[" "," "," "]]
+turn = "X"
 
+# Prints the given board with all the pipes and dashes, including whatever X's and O's are in it
 def show_board(board):
     for row_num in range(3):
         row = board[row_num]
@@ -23,6 +25,7 @@ def show_board(board):
         if row_num < 2: 
             print("-----")
 
+# 
 def update_board(symbol):
     row_num = input("Enter row number (1-3): ")
     col_num = input("Enter column number (1-3): ")
@@ -30,11 +33,27 @@ def update_board(symbol):
     show_board(board)
 
 
+# if board[0][0] == board[1][1] == board [2][2] and board[0][0] == "X" or "O"
+# if board[0][2] == board[1][1] == board [2][0]
+
+# if board[0][0] == board[0][1] == board [0][2]
+# if board[1][0] == board[1][1] == board [1][2]
+# if board[2][0] == board[2][1] == board [2][2]
+
+# if board[0][0] == board[1][0] == board [2][0]
+# if board[0][1] == board[1][1] == board [2][1]
+# if board[0][2] == board[1][2] == board [2][2]
+
+# if board[0][0] == board[1][1] == board [2][2]
+
 show_board(board)
 
 #square = board[int(row_num) - 1][int(col_num) - 1]
-update_board("X")
-update_board("O")
-update_board("X")
-update_board("O")
+while " " in board[0] or " " in board[1] or  " " in board[2]:
+    update_board(turn)
+    if turn == "X":
+        turn = "O"
+    else:
+        turn = "X"
+
 
