@@ -33,41 +33,25 @@ def update_board(symbol):
     board[int(row_num) - 1][int(col_num) - 1] = symbol
     show_board(board)
 
+def has_winner(board):
+    for i in range(3):
+        if board[i][0] == board[i][1] == board[i][2] != " ":
+            return True
+        if board[0][i] == board[1][i] == board[2][i] != " ":
+            return True
+
+    return (
+        board[0][0] == board[1][1] == board[2][2] != " "
+        or board[0][2] == board[1][1] == board[2][0] != " "
+    )
+
+
 show_board(board)
 
 #square = board[int(row_num) - 1][int(col_num) - 1]
-while " " in board[0] or " " in board[1] or  " " in board[2]:
+while any(" " in row for row in board):
     update_board(turn)
-    if board[0][0] == board[1][1] == board [2][2] and board[0][0] != " ":
-        print(f"{turn} won!")
-        winner = turn
-        break
-        
-    if board[0][2] == board[1][1] == board [2][0] and board[0][2] != " ":
-        print(f"{turn} won!")
-        winner = turn
-        break
-    if board[0][0] == board[0][1] == board [0][2] and board[0][0] != " ":
-        print(f"{turn} won!")
-        winner = turn
-        break
-    if board[1][0] == board[1][1] == board [1][2] and board[1][0] != " ":
-        print(f"{turn} won!")
-        winner = turn
-        break
-    if board[2][0] == board[2][1] == board [2][2] and board[2][0] != " ":
-        print(f"{turn} won!")
-        winner = turn
-        break
-    if board[0][0] == board[1][0] == board [2][0] and board[0][0] != " ":
-        print(f"{turn} won!")
-        winner = turn
-        break
-    if board[0][1] == board[1][1] == board [2][1] and board[0][1] != " ":
-        print(f"{turn} won!")
-        winner = turn
-        break
-    if board[0][2] == board[1][2] == board [2][2] and board[0][2] != " ":
+    if has_winner(board):
         print(f"{turn} won!")
         winner = turn
         break
